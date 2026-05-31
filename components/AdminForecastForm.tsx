@@ -122,6 +122,15 @@ export default function AdminForecastForm({ initialData, onSave, isSaving }: Adm
         throw new Error(data.error || "An error occurred while parsing the text.");
       }
 
+      if (data.countdown_target && isNaN(new Date(data.countdown_target).getTime())) {
+        data.countdown_target = null;
+      }
+      if (data.valid_from && isNaN(new Date(data.valid_from).getTime())) {
+        data.valid_from = null;
+      }
+      if (data.valid_until && isNaN(new Date(data.valid_until).getTime())) {
+        data.valid_until = null;
+      }
       setForecast(data);
     } catch (err: any) {
       console.error("AI Parse error:", err);

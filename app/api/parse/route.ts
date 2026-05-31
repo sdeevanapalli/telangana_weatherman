@@ -15,6 +15,7 @@ export async function POST(request: Request) {
     // Call Gemini parsing logic
     const parsedData = await parseForecastWithGemini(rawText);
 
+    console.log("Parsed result:", JSON.stringify(parsedData, null, 2));
     return NextResponse.json(parsedData);
   } catch (error: any) {
     console.error("Gemini API Parsing Route Error:", error);

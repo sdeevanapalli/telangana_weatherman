@@ -16,14 +16,21 @@ interface TableDistrict {
 interface DistrictTableProps {
   districts: TableDistrict[];
   maxHeightClass?: string;
+  initialSortField?: SortField;
+  initialSortOrder?: SortOrder;
 }
 
 type SortField = "name" | "high_temp" | "low_temp";
 type SortOrder = "asc" | "desc" | null;
 
-export default function DistrictTable({ districts, maxHeightClass = "max-h-[500px]" }: DistrictTableProps) {
-  const [sortField, setSortField] = useState<SortField>("name");
-  const [sortOrder, setSortOrder] = useState<SortOrder>("asc");
+export default function DistrictTable({
+  districts,
+  maxHeightClass = "max-h-[500px]",
+  initialSortField = "name",
+  initialSortOrder = "asc",
+}: DistrictTableProps) {
+  const [sortField, setSortField] = useState<SortField>(initialSortField);
+  const [sortOrder, setSortOrder] = useState<SortOrder>(initialSortOrder);
 
   const handleSort = (field: SortField) => {
     if (sortField === field) {
