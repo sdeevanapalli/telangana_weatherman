@@ -2,9 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import AlertBanner from "@/components/AlertBanner";
 import PhaseCard from "@/components/PhaseCard";
+import TelanganaMap from "@/components/TelanganaMapClient";
 import { supabase } from "@/lib/supabase";
 import { 
   CloudSun, 
@@ -19,9 +19,6 @@ import {
   MapPin,
   ChevronRight
 } from "lucide-react";
-
-// Import Leaflet map with SSR disabled
-const TelanganaMap = dynamic(() => import("@/components/TelanganaMap"), { ssr: false });
 
 export default function HomeDashboard() {
   const [forecast, setForecast] = useState<any>(null);
@@ -155,6 +152,8 @@ export default function HomeDashboard() {
               severity={forecast.parsed_json.severity}
               alertTitle={forecast.parsed_json.alert_title}
               countdownTarget={forecast.parsed_json.countdown_target}
+              validFrom={forecast.parsed_json.valid_from}
+              validUntil={forecast.parsed_json.valid_until}
             />
 
             {/* Weather Phases timeline */}
@@ -319,10 +318,7 @@ export default function HomeDashboard() {
       {/* FOOTER */}
       <footer className="border-t border-slate-900 bg-[#040408] py-8 text-center text-xs text-white/40 space-y-2">
         <p className="font-light tracking-wide">
-          Forecasts by <span className="font-semibold text-white/80">Telangana Weatherman</span> | Visualized by <span className="font-semibold text-white/80">Antigravity AI</span>
-        </p>
-        <p className="text-[10px] text-white/25">
-          Realtime database synced with Supabase Postgres. Boundaries matching the 2016 administrative reorganization.
+          Forecasts by <span className="font-semibold text-white/80">Telangana Weatherman</span> | Visualized by <span className="font-semibold text-white/80">Shriniketh Deevanapalli</span>
         </p>
       </footer>
 

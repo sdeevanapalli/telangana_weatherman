@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { Inter } from "next/font/google";
 import { ArrowLeft, AlertTriangle } from "lucide-react";
 import { supabase } from "@/lib/supabase";
@@ -9,8 +8,7 @@ import PhaseCard from "@/components/PhaseCard";
 import CountdownTimer from "@/components/CountdownTimer";
 import ForecastRawTextViewer from "@/components/ForecastRawTextViewer";
 import DistrictTable from "@/components/DistrictTable";
-
-const TelanganaMap = dynamic(() => import("@/components/TelanganaMap"), { ssr: false });
+import TelanganaMap from "@/components/TelanganaMapClient";
 
 const inter = Inter({ subsets: ["latin"] });
 

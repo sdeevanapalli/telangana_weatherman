@@ -16,6 +16,55 @@ export default function CountdownTimer({ targetDate }: CountdownTimerProps) {
     isOver: boolean;
   }>({ days: 0, hours: 0, minutes: 0, seconds: 0, isOver: true });
 
+  const parseTargetDate = (value: string) => {
+    const trimmedValue = value.trim();
+
+    const isoCandidate = new Date(trimmedValue);
+    if (!Number.isNaN(isoCandidate.getTime())) {
+      return isoCandidate;
+    }
+
+    const monthDayMatch = trimmedValue.match(/^([A-Za-z]+)\s+(\d{1,2})(?:,?\s*(\d{4}))?$/);
+    if (monthDayMatch) {
+      const monthIndex = new Date(`${monthDayMatch[1]} 1, 2000`).getMonth();
+      if (monthIndex >= 0) {
+        const year = monthDayMatch[3] ? Number(monthDayMatch[3]) : new Date().getFullYear();
+        const parsedDate = new Date(year, monthIndex, Number(monthDayMatch[2]), 0, 0, 0, 0);
+
+        if (!Number.isNaN(parsedDate.getTime())) {
+          return parsedDate;
+        }
+      }
+    }
+
+    const dayMonthMatch = trimmedValue.match(/^(\d{1,2})\s+([A-Za-z]+)(?:,?\s*(\d{4}))?$/);
+    if (dayMonthMatch) {
+      const monthIndex = new Date(`${dayMonthMatch[2]} 1, 2000`).getMonth();
+      if (monthIndex >= 0) {
+        const year = dayMonthMatch[3] ? Number(dayMonthMatch[3]) : new Date().getFullYear();
+        const parsedDate = new Date(year, monthIndex, Number(dayMonthMatch[1]), 0, 0, 0, 0);
+
+        if (!Number.isNaN(parsedDate.getTime())) {
+          return parsedDate;
+        }
+      }
+    }
+
+    return null;
+  };
+
+  const formatTargetLabel = (value: string) => {
+    const parsedDate = parseTargetDate(value);
+
+    if (!parsedDate) return value;
+
+    return new Intl.DateTimeFormat("en-IN", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }).format(parsedDate);
+  };
+
   useEffect(() => {
     if (!targetDate) {
       setTimeLeft(prev => ({ ...prev, isOver: true }));
@@ -23,11 +72,12 @@ export default function CountdownTimer({ targetDate }: CountdownTimerProps) {
     }
 
     const calculateTime = () => {
-      const targetTime = new Date(targetDate).getTime();
+      const parsedDate = parseTargetDate(targetDate);
+      const targetTime = parsedDate ? parsedDate.getTime() : Number.NaN;
       const now = new Date().getTime();
       const difference = targetTime - now;
 
-      if (isNaN(targetTime) || difference <= 0) {
+      if (Number.isNaN(targetTime) || difference <= 0) {
         setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0, isOver: true });
         return;
       }
@@ -48,9 +98,12 @@ export default function CountdownTimer({ targetDate }: CountdownTimerProps) {
 
   if (!targetDate || timeLeft.isOver) {
     return (
-      <div className="flex items-center text-xs font-semibold uppercase tracking-wider text-white/60 bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg backdrop-blur-sm">
-        <Clock className="w-3.5 h-3.5 mr-1.5 text-amber-500 animate-pulse" />
-        Forecast Active
+      <div className="flex flex-col gap-0.5 text-xs font-semibold uppercase tracking-wider text-white/60 bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg backdrop-blur-sm">
+        <div className="flex items-center">
+          <Clock className="w-3.5 h-3.5 mr-1.5 text-amber-500 animate-pulse" />
+          Forecast Active
+        </div>
+        {targetDate ? <span className="text-[10px] tracking-[0.22em] text-white/40 normal-case">{formatTargetLabel(targetDate)}</span> : null}
       </div>
     );
   }

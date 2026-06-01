@@ -7,11 +7,28 @@ interface AlertBannerProps {
   severity: Severity | string;
   alertTitle: string;
   countdownTarget: string | null;
+  validFrom?: string | null;
+  validUntil?: string | null;
 }
 
-export default function AlertBanner({ severity, alertTitle, countdownTarget }: AlertBannerProps) {
+function formatReadableDate(isoString: string | null | undefined) {
+  if (!isoString) return null;
+
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) return null;
+
+  return new Intl.DateTimeFormat("en-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(date);
+}
+
+export default function AlertBanner({ severity, alertTitle, countdownTarget, validFrom, validUntil }: AlertBannerProps) {
   const upperSeverity = String(severity).toUpperCase() as Severity;
   const colorConfig = SEVERITY_COLORS[upperSeverity] || SEVERITY_COLORS.DEFAULT;
+  const readableValidFrom = formatReadableDate(validFrom);
+  const readableValidUntil = formatReadableDate(validUntil);
 
   return (
     <div
@@ -39,6 +56,13 @@ export default function AlertBanner({ severity, alertTitle, countdownTarget }: A
             <h1 className={`text-lg md:text-xl font-bold tracking-tight mt-1 ${colorConfig.textClass}`}>
               {alertTitle}
             </h1>
+            {readableValidFrom || readableValidUntil ? (
+              <p className="mt-1 text-[11px] uppercase tracking-[0.22em] text-white/60">
+                {readableValidFrom ? `Valid from ${readableValidFrom}` : "Valid period"}
+                {readableValidFrom && readableValidUntil ? " to " : readableValidUntil ? ": " : ""}
+                {readableValidUntil ? readableValidUntil : ""}
+              </p>
+            ) : null}
           </div>
         </div>
 

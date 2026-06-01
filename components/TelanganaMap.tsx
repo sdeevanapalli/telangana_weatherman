@@ -149,22 +149,17 @@ export default function TelanganaMap({ districtsData, interactive = true }: Tela
 
   return (
     <div className="relative w-full h-[450px] md:h-[550px] rounded-2xl overflow-hidden border border-slate-900 bg-slate-950 shadow-inner">
-      // replace with
-<MapContainer
-  key={JSON.stringify(districtsData)}
-  center={[centerLat, centerLng]}
-  zoom={7.5}
-  scrollWheelZoom={false}
-  className="w-full h-full"
-  zoomControl={true}
-  style={{ background: "#06060c" }}
->
-  <GeoJSON
-    data={geoJsonData}
-    style={styleFeature}
-    onEachFeature={onEachFeature}
-  />
-</MapContainer>
+      <MapContainer
+        key={JSON.stringify(districtsData)}
+        center={[centerLat, centerLng]}
+        zoom={7.5}
+        scrollWheelZoom={false}
+        className="w-full h-full"
+        zoomControl={true}
+        style={{ background: "#06060c" }}
+      >
+        <GeoJSON data={geoJsonData} style={styleFeature} onEachFeature={onEachFeature} />
+      </MapContainer>
       
       {/* Map Legend Floating Overlay */}
       <div className="absolute bottom-4 right-4 bg-[#0a0a0f]/90 border border-slate-800 p-3.5 rounded-xl z-[1000] backdrop-blur-md shadow-lg text-[10px] text-white/80 space-y-2">
